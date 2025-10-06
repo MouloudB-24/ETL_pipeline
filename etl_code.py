@@ -59,6 +59,19 @@ def transform(data):
     
     return data
 
+
+# --- LOADIND DATA and LOGGING ---
+def load_data(target_file, transformed_data):
+    transformed_data.to_csv(target_file)
+    
+
+def log_progress(message):
+    now = datetime.now()
+    timestamp = now.strftime("%Y-%h-%d-%H:%M:%S")
+    with open(log_file, "a") as f:
+        f.write(timestamp + "," + message + "\n")
+
+
 if __name__ == "__main__":
     raw_data = extract()
     print(raw_data)
