@@ -73,7 +73,30 @@ def log_progress(message):
 
 
 if __name__ == "__main__":
-    raw_data = extract()
-    print(raw_data)
-    clean_data = transform(raw_data)
-    print(clean_data)
+    # Log the initialization of ETL process
+    log_progress("ETL Job Started")
+    
+    # Log the biginning of the Extraction process
+    log_progress("Extract phase Started")
+    extracted_data = extract()
+    
+    # Log the completion of the Extraction process
+    log_progress("Extract phase Ended")
+    
+    # Log th beginning of the Transformation process
+    log_progress("Transform phase Started")
+    transformed_data = transform(extracted_data)
+    print("Transformed Data:\n", transformed_data)
+    
+    # Log the completion off the Tranformation process
+    log_progress("Transform phase Ended")
+    
+    # Log th beginning of the Loading process
+    log_progress("Load phase Started")
+    load_data(target_file, transformed_data)
+    
+    # Log the completion off the Loading process
+    log_progress("Load phase Ended")
+    
+    # Log the completion of the ETL process
+    log_progress("ETL Job Ended") 
