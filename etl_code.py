@@ -36,15 +36,15 @@ def extract():
     # process all csv files, except the file
     for csvfile in glob.glob("data/*.csv"):
         if csvfile != target_file:
-            extracted_data = pd.concat([extracted_data, pd.DataFrame(extract_from_csv(csvfile))], ignore_index=True)
+            extracted_data = pd.concat([extracted_data, extract_from_csv(csvfile)], ignore_index=True)
     
     # process json files
     for jsonfile in glob.glob("data/*.json"):
-        extracted_data = pd.concat([extracted_data, pd.DataFrame(extract_from_json(jsonfile))], ignore_index=True)
+        extracted_data = pd.concat([extracted_data, extract_from_json(jsonfile)], ignore_index=True)
         
     # process all xml files
     for xmlfile in glob.glob("data/*.xml"):
-        extracted_data = pd.concat([extracted_data, pd.DataFrame(extract_from_xml(xmlfile))], ignore_index=True)
+        extracted_data = pd.concat([extracted_data, extract_from_xml(xmlfile)], ignore_index=True)
         
     return extracted_data
 
