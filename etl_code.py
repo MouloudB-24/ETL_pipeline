@@ -7,7 +7,7 @@ from datetime import datetime
 log_file = "log_file.txt"
 target_file = "transformed_data.csv"
 
-# --- EXTRACTION DES DONNEES ---
+# --- DATA EXTRACTION ---
 def extract_from_csv(file_to_process):
     df = pd.read_csv(file_to_process)
     return df
@@ -49,5 +49,18 @@ def extract():
     return extracted_data
 
 
+# --- DATA TRANSFORM ---
+def transform(data):
+    # Convert inches to meters and round off to decimals 1 inche=0.0254m
+    data["height"] = round(data["height"] * 0.0254, 2)
+    
+    # Convert pounds to kg and round off to decimals
+    data["weight"] = round(data["weight"] * 0.45359237, 2)
+    
+    return data
+
 if __name__ == "__main__":
-    print(extract())
+    raw_data = extract()
+    print(raw_data)
+    clean_data = transform(raw_data)
+    print(clean_data)
